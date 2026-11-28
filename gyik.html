@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bondár Reni | GYIK</title>
+    <meta
+      name="description"
+      content="Válaszok a beszélő mesekönyvek rendelésével, hangfelvételével, használatával és javításával kapcsolatos kérdésekre."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.ico" />
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --ink-light: #6b6b6b;
+        --paper: #fafaf8;
+        --accent: #c8a96e;
+        --border: #e8e5e0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+        font-weight: 300;
+        line-height: 1.7;
+      } /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(250, 250, 248, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links-right {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hamburger-menu {
+        display: none;
+      }
+
+      .hamburger-menu img {
+        height: 25px;
+      }
+
+      #nav-mobile {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: rgba(250, 250, 248, 0.92);
+        z-index: 1;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      #nav-mobile a {
+        color: var(--ink-light);
+        padding: 1rem 1.5rem;
+        display: block;
+        text-decoration: none;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links-right {
+          display: none;
+        }
+        .hamburger-menu {
+          display: flex;
+        }
+      }
+      @media (min-width: 769px) {
+        #nav-mobile {
+          display: none !important;
+        }
+      }
+
+      .nav-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .nav-link {
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--ink-light);
+        transition: color 0.2s;
+      }
+
+      .nav-link:hover {
+        color: var(--ink);
+      }
+
+      .activeNavLink {
+        color: var(--accent);
+      }
+      main {
+        max-width: 960px;
+        margin: auto;
+        padding: calc(5rem + 73px) 2rem 6rem;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        margin: 0 0 1rem;
+      }
+      header p.lead {
+        color: var(--ink-light);
+        font-size: 0.98rem;
+        max-width: 650px;
+        margin: 0 0 3.5rem;
+      }
+      .toc {
+        background: #f0ede8;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2rem 2.4rem;
+        margin-bottom: 5rem;
+      }
+      .toc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 2.5rem;
+      }
+      .toc-section h2 {
+        font-size: 1.5rem;
+        margin: 0 0 0.55rem;
+      }
+      .toc-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.25rem;
+      }
+      .toc-section li {
+        margin: 0 0 0.55rem;
+      }
+      .toc-section a {
+        font-size: 0.86rem;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: all 0.2s;
+      }
+      .toc-section a:hover {
+        color: #9a7945;
+        border-bottom-color: var(--accent);
+      }
+      .answer-section {
+        margin: 0 0 4rem;
+      }
+      .answer-section > h2 {
+        font-size: 2.5rem;
+        margin: 0 0 1.2rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .qa {
+        padding: 1.55rem 1rem 1.7rem;
+        margin: 0 -1rem;
+        border-bottom: 1px solid var(--border);
+        scroll-margin-top: 6.5rem;
+        border-radius: 12px;
+      }
+      .qa:target {
+        background: #f4efe6;
+        box-shadow: inset 3px 0 var(--accent);
+      }
+      .question-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .qa h3 {
+        font-size: 1.65rem;
+        margin: 0 0 0.55rem;
+      }
+      .qa p {
+        font-size: 0.93rem;
+        color: var(--ink-light);
+        margin: 0.1rem 0 0;
+        max-width: 74ch;
+      }
+      .qa .small {
+        font-size: 0.8rem;
+        margin-top: 0.55rem;
+      }
+      .qa a {
+        color: #8d713e;
+      }
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem;
+        text-align: center;
+        color: var(--ink-light);
+        font-size: 0.78rem;
+      }
+      .footer a {
+        color: inherit;
+        margin: 0 0.65rem;
+      }
+      .contact {
+        text-align: center;
+        padding: 2.6rem;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+      }
+      .contact h2 {
+        font-size: 2rem;
+        margin: 0 0 0.5rem;
+      }
+      .contact p {
+        font-size: 0.9rem;
+        color: var(--ink-light);
+      }
+      .contact a {
+        color: var(--ink);
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 3.5rem 1.2rem 4rem;
+        }
+        .toc {
+          padding: 1.4rem;
+        }
+        .toc-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .answer-section > h2 {
+          font-size: 2rem;
+        }
+        .qa h3 {
+          font-size: 1.45rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./index.html" class="nav-name">Bondár Reni</a>
+      <div class="nav-links-right">
+        <a href="./index.html" class="nav-link">Beszélő könyv</a>
+        <a href="./konyvek.html" class="nav-link">Könyvek</a>
+        <a href="./gyik.html" class="nav-link activeNavLink" aria-current="page">GYIK</a>
+        <a href="./rolam.html" class="nav-link">Rólam</a>
+      </div>
+      <a class="hamburger-menu" onclick="showHamburger()" aria-label="Menü megnyitása">
+        <img src="./assets/hamburger-menu.svg" alt="Hamburger menu" />
+      </a>
+      <div id="nav-mobile">
+        <a href="./index.html" class="nav-link">Beszélő könyv</a>
+        <a href="./konyvek.html" class="nav-link">Könyvek</a>
+        <a href="./gyik.html" class="nav-link activeNavLink" aria-current="page">GYIK</a>
+        <a href="./rolam.html" class="nav-link">Rólam</a>
+      </div>
+    </nav>
+    <main>
+      <header>
+        <h1>Gyakran ismételt<br />kérdések</h1>
+      </header>
+      <div class="toc">
+        <div class="toc-grid">
+          <div class="toc-section">
+            <h2>Hangfelvétel</h2>
+            <ul>
+              <li><a href="#hangfelvetel">Hogyan érdemes felvenni a mesét?</a></li>
+              <li><a href="#felolvasasi-tippek">Hogyan olvassam fel a mesét?</a></li>
+              <li>
+                <a href="#hiba-felolvasas">Mi történik, ha elrontok valamit felolvasás közben?</a>
+              </li>
+              <li><a href="#tobb-felolvaso">Több családtag is felolvashatja a mesét?</a></li>
+              <li>
+                <a href="#fajl-kuldes">Hogyan küldjem el a felvételt?</a>
+              </li>
+              <li><a href="#minoseg">Mi van, ha nem megfelelő a felvétel minősége?</a></li>
+              <li><a href="#adatvedelem">Mi történik az elküldött hangfelvételekkel és fényképekkel?</a></li>
+            </ul>
+          </div>
+          <div class="toc-section">
+            <h2>A mesekönyvről</h2>
+            <ul>
+              <li><a href="#mukodes">Hogy működik a beszélő mesekönyv?</a></li>
+              <li><a href="#elem">Cserélhetőek az elemek?</a></li>
+              <li><a href="#szemelyre-szabas">Hogy lehet személyre szabni a könyveket?</a></li>
+            </ul>
+          </div>
+          <div class="toc-section">
+            <h2>Rendelés és szállítás</h2>
+            <ul>
+              <li><a href="#rendeles">Hogyan tudok mesekönyvet rendelni?</a></li>
+              <li><a href="#hatarido">Mennyi idő alatt készül el a könyv?</a></li>
+              <li><a href="#fizetes">Hogyan kell fizetni?</a></li>
+              <li><a href="#szallitas">Hogyan történik a szállítás?</a></li>
+            </ul>
+          </div>
+          <div class="toc-section">
+            <h2>Használat és javítás</h2>
+            <ul>
+              <li><a href="#javitas">Mi történik, ha meghibásodik a könyv?</a></li>
+              <li><a href="#hanganyag-megorzese">Meddig őrzöd meg a hanganyagokat?</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <section class="answer-section">
+        <h2>Hangfelvétel</h2>
+        <article class="qa" id="hangfelvetel">
+          <div class="question-head"><h3>Hogyan érdemes felvenni a mesét?</h3></div>
+          <p>
+            A hangot a telefonotok hangrögzítőjével tudjátok felvenni, lehetőleg csendes helyen.
+            A legjobb eredmény érdekében a telefont tegyétek stabil helyre, körülbelül 15-20 cm-re a szátoktól.
+          </p>
+        </article>
+        <article class="qa" id="felolvasasi-tippek">
+          <div class="question-head"><h3>Hogyan olvassam fel a mesét?</h3></div>
+          <p>
+            Kezdd a címmel, majd nyugodtan, természetes tempóban és a saját hangodon olvass: a könyv
+            attól különleges, hogy egy ismerős, szeretett hangon szólal meg. Érdemes a
+            mondatok között kis szünetet hagyni.
+          </p>
+        </article>
+        <article class="qa" id="hiba-felolvasas">
+          <div class="question-head">
+            <h3>Mi történik, ha elrontok valamit felolvasás közben?</h3>
+          </div>
+          <p>
+            Semmi gond! Tarts 2–3 másodperc szünetet, mondd el újra az egész mondatot, aztán
+            folytasd. A hibás részeket szerkesztéskor kivágom, így nem kell az egész mesét újra
+            felvenni.
+          </p>
+        </article>
+        <article class="qa" id="tobb-felolvaso">
+          <div class="question-head"><h3>Több családtag is felolvashatja a mesét?</h3></div>
+          <p>
+            Igen! Megoszthatjátok egymás között a szerepeket vagy részekre is bonthatjátok a mesét. 
+            Ehhez segítségként a szövegeknél bejelöltem, hogy hol lesz a kész könyvben oldalváltás (⋆ ⋆ ⋆).<br>
+            Nyugodtan küldhetitek a hangokat több részletben is.
+          </p>
+        </article>
+        <article class="qa" id="fajl-kuldes">
+          <div class="question-head">
+            <h3>Hogyan küldjem el a felvételt?</h3>
+          </div>
+          <p>
+            A hangfájlt emailben tudod nekem csatolva küldeni, bármilyen formátum megfelel. Ha bármiben segítség kell, keress nyugodtan!
+          </p>
+        </article>
+        <article class="qa" id="minoseg">
+          <div class="question-head">
+            <h3>Mi van, ha nem megfelelő a felvétel minősége?</h3>
+          </div>
+          <p>
+            A hangfelvételeket igyekszem a lehető legszebben megszerkeszteni, a háttérzajokat csökkenteni és a hangerőt kiegyenlíteni. Ha a felvétel túl zajos, vagy olyan hangok vannak benne, amiket nem lehet szépen eltávolítani, jelzek, és akár el is küldöm a szerkesztett változatot, hogy lásd, mit lehet belőle kihozni, és eldönthessétek, megfelelő-e így, vagy inkább újra felvennétek.
+          </p>
+        </article>
+        <article class="qa" id="adatvedelem">
+          <div class="question-head">
+            <h3>Mi történik az elküldött hangfelvételekkel és fényképekkel?</h3>
+          </div>
+          <p>
+            A beküldött hangfelvételeket kizárólag én hallgatom meg, a fényképeket és kézírásokat pedig bizalmasan kezelem.
+            Ezeket sehol nem teszem közzé, és a közösségi oldalaimra sem kerülnek ki.
+            A hangfájlokat a garanciális javítások miatt őrzöm meg, de kérésre bármikor azonnal törlöm őket.
+          </p>
+        </article>
+      </section>
+      <section class="answer-section">
+        <h2>A mesekönyvről</h2>
+        <article class="qa" id="mukodes">
+          <div class="question-head"><h3>Hogy működik a beszélő mesekönyv?</h3></div>
+          <p>
+            A könyv hátlapjába épített elektronika játssza le a mesét. A felolvasást a hátoldali
+            gombbal lehet elindítani. A gomb megnyomásával elindul a mese, ami megszakítás nélkül, egybefüggően játszódik le.
+          </p>
+        </article>
+        <article class="qa" id="elem">
+          <div class="question-head"><h3>Cserélhetőek az elemek?</h3></div>
+          <p>
+            Igen, a könyvben lévő elemek cserélhetők, így ha lemerülnek, egyszerűen új elemeket lehet beletenni.
+            A könyv hátulján található csavarokat kitekerve hozzáférsz az elemtartóhoz, amibe 3 db AAA elem szükséges.
+          </p>
+        </article>
+        <article class="qa" id="szemelyre-szabas">
+          <div class="question-head">
+            <h3>Hogy lehet személyre szabni a könyveket?</h3>
+          </div>
+          <p>
+            A saját hangotokon kívül kérhetsz saját fotót vagy kézzel írt üzenetet a borítóra. Ha bármilyen egyedi elképzelésed van, írj bátran, és megbeszéljük, hogyan tudnánk megvalósítani.
+          </p>
+        </article>
+      </section>
+      <section class="answer-section">
+        <h2>Rendelés és szállítás</h2>
+        <article class="qa" id="rendeles">
+          <div class="question-head"><h3>Hogyan tudok mesekönyvet rendelni?</h3></div>
+          <p>
+            Mesekönyvet jelenleg emailben lehet rendelni a <a href="mailto:reni@bondarreni.com">reni@bondarreni.com</a> email címen.
+            A <a href="./index.html">főoldalon</a> található feliratkozás gombra kattintva fel kis tudsz iratkozni, ezután e-mailben kapsz egy részletes tájékoztatót, amire válaszolni is tudsz. 
+            Ha feliratkozol a hírlevélre, az új mesékről és lehetőségekről is értesítést kapsz.
+          </p>
+        </article>
+        <article class="qa" id="hatarido">
+          <div class="question-head"><h3>Mennyi idő alatt készül el a könyv?</h3></div>
+          <p>
+            Az elkészítési idő a választott mesétől, az egyedi kérésektől és az aktuális megrendelések számától függ. Ez jellemzően nagyjából 1-2 hét, de a karácsony előtti időszakban jóval hosszabb is lehet.
+            Ha fontos, hogy egy adott időpontra elkészüljön a könyv, igyekszem ehhez igazítani az ütemezést. Ezt mindig előre egyeztetjük, hogy biztosan tudom-e vállalni a kért határidőt.
+          </p>
+        </article>
+        <article class="qa" id="fizetes">
+          <div class="question-head"><h3>Hogyan kell fizetni?</h3></div>
+          <p>
+            A fizetés utalással történik, miután megkaptam a hangfelvételt és a könyv elkészítéséhez szükséges anyagokat.
+          </p>
+        </article>
+        <article class="qa" id="szallitas">
+          <div class="question-head"><h3>Hogyan történik a szállítás?</h3></div>
+          <p>
+            A kész könyvet gondosan becsomagolva, futárszolgálattal küldöm el. Kérheted csomagautomatába, csomagpontra vagy házhoz is.
+            A szállítás díja Magyarországon belül 1590 - 2090 Ft között alakul, a választott szállítási módtól függően. Külföldre is megoldható a szállítás, ennek díját külön egyeztetjük.
+          </p>
+        </article>
+      </section>
+      <section class="answer-section">
+        <h2>Használat és javítás</h2>
+        <article class="qa" id="javitas">
+          <div class="question-head"><h3>Mi történik, ha meghibásodik a könyv?</h3></div>
+          <p>
+            Ha bármilyen probléma adódna a könyvvel, keress bátran, és segítek megoldani!
+            A hátlapba épített elektronika javítható és cserélhető, így egy esetleges meghibásodás miatt sem kell lemondani a könyvről.
+            Az első 2 évben díjmentes garanciális javítást vállalok, de ezt követően is biztosítok javítási lehetőséget.
+            Az első 2 évben a garanciális javításokat díjmentesen végzem. Ezt követően is igyekszem javítási lehetőséget biztosítani, a lehető legkedvezőbb, előre egyeztetett áron. Fontos nekem, hogy a könyvek hosszú éveken át megőrizhessék a szeretteitek hangját ❤️
+          </p>
+        </article>
+        <article class="qa" id="hanganyag-megorzese">
+          <div class="question-head"><h3>Meddig őrzöd meg a hanganyagokat?</h3></div>
+          <p>
+            A hanganyagokat 2 évig őrzöm meg az esetleges garanciális javítások miatt, hogy szükség esetén újra fel tudjam tölteni őket a könyvbe. Kérésre, külön egyeztetés alapján hosszabb ideig is megőrzöm a felvételeket, de bármikor kérheted a törlésüket is. 
+          </p>
+          <p class="small"><a href="./adatkezeles.html">Adatkezelési tájékoztató</a></p>
+        </article>
+      </section>
+      <div class="contact">
+        <h2>Nem találtad meg a választ?</h2>
+        <p>Írj nekem, szívesen segítek!</p>
+        <a href="mailto:reni@bondarreni.com">reni@bondarreni.com</a>
+      </div>
+    </main>
+    <footer class="footer">
+      <a href="./index.html">Főoldal</a><a href="./aszf.html">ÁSZF</a
+      ><a href="./adatkezeles.html">Adatkezelési tájékoztató</a
+      ><a href="./impresszum.html">Impresszum</a>
+      <p>© 2026 Bondár Reni</p>
+    </footer>
+    <script>
+      function showHamburger() {
+        const navLinks = document.getElementById('nav-mobile')
+        if (navLinks.style.display === 'flex') {
+          navLinks.style.display = 'none'
+        } else {
+          navLinks.style.display = 'flex'
+        }
+      }
+    </script>
+  </body>
+</html>
